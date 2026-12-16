@@ -1,0 +1,416 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>My Garden Tale - Glossary &amp; Guide</title>
+
+    <!-- CSS -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.2/css/bootstrap.min.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <link rel="stylesheet" href="CSS/style.css">
+
+    <style>
+      html {
+        scroll-behavior: smooth;
+      }
+      body {
+        font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+        background: #9daaea;
+        color: #2a2a2a;
+        margin: 0;
+        padding: 90px 20px 60px;
+      }
+      .main-container {
+        max-width: 960px;
+        margin: 0 auto;
+      }
+      .header-box {
+        background: #ffffff;
+        border-radius: 12px;
+        padding: 24px 28px;
+        margin-bottom: 24px;
+        box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+      }
+      .header-box h1 {
+        color: #4a2a3f;
+        margin-bottom: 8px;
+        font-weight: 700;
+      }
+
+      /* Alphabet Jump Bar */
+      .alpha-bar {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 6px;
+        margin-top: 14px;
+      }
+      .alpha-btn {
+        background: #eef2fc;
+        color: #4a2a3f;
+        border: 1px solid #c5d4f7;
+        border-radius: 6px;
+        padding: 4px 10px;
+        font-weight: 600;
+        font-size: 0.85rem;
+        text-decoration: none;
+        transition: background 0.15s;
+      }
+      .alpha-btn:hover {
+        background: #c5d4f7;
+        color: #2a2a2a;
+      }
+
+      /* Glossary Cards */
+      .glossary-letter-heading {
+        color: #4a2a3f;
+        font-weight: 800;
+        margin: 28px 0 12px;
+        padding-bottom: 4px;
+        border-bottom: 2px solid #c5d4f7;
+        scroll-margin-top: 85px; /* Keeps heading visible below fixed navbar */
+      }
+      .glossary-card {
+        background: #ffffff;
+        border: 1px solid #dce4f7;
+        border-left: 5px solid #6b2548;
+        border-radius: 8px;
+        padding: 16px 20px;
+        margin-bottom: 12px;
+        box-shadow: 0 2px 6px rgba(0, 0, 0, 0.05);
+        scroll-margin-top: 95px; /* Keeps card visible below fixed navbar when jumped to */
+        transition: background-color 0.4s ease, transform 0.2s ease, box-shadow 0.4s ease;
+      }
+      .glossary-card h3 {
+        margin: 0 0 6px;
+        font-size: 1.15rem;
+        color: #4a2a3f;
+        font-weight: 700;
+      }
+      .glossary-card p {
+        margin: 0;
+        color: #3d3d3d;
+        line-height: 1.5;
+      }
+      .glossary-link {
+        display: inline-block;
+        margin-top: 8px;
+        font-size: 0.88rem;
+        font-weight: 600;
+        color: #6b2548;
+        text-decoration: none;
+      }
+      .glossary-link:hover {
+        text-decoration: underline;
+      }
+
+      /* Highlight animation when jumped to from search */
+      .glossary-card.highlight-flash {
+        background-color: #fff3b0;
+        box-shadow: 0 0 0 3px #f4b5be, 0 6px 16px rgba(107, 37, 72, 0.2);
+        transform: scale(1.01);
+      }
+
+      /* Dropdown fallback styling */
+      .nav-item.dropdown {
+        position: relative;
+      }
+      .dropdown-menu.show {
+        display: block;
+      }
+    </style>
+  </head>
+
+  <body>
+    <!-- Navbar -->
+    <nav class="navbar navbar-expand-md navbar-light fixed-top" style="background-color:#c5d4f7;">
+      <div class="container-fluid">
+        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarSupportedContent" aria-controls="navbarSupportedContent" aria-expanded="false" aria-label="Toggle navigation">
+          <i class="fas fa-bars"></i>
+        </button>
+
+        <div class="collapse navbar-collapse" id="navbarSupportedContent">
+          <ul class="navbar-nav me-auto mb-2 mb-lg-0">
+            <li class="nav-item dropdown">
+              <a class="nav-link dropdown-toggle" href="#" id="navbarDropdown" role="button" data-bs-toggle="dropdown" aria-expanded="false">
+                Pages
+              </a>
+              <ul class="dropdown-menu" aria-labelledby="navbarDropdown">
+                <li><a class="dropdown-item" href="index.html">Home (Glossary)</a></li>
+                <li><a class="dropdown-item" href="leveling and quest.html">Leveling and Quests</a></li>
+                <li><a class="dropdown-item" href="Flowers & Vases.html">Flowers & Vases</a></li>
+                <li><a class="dropdown-item" href="Fairies and events.html">Fairies and Events</a></li>
+                <li><a class="dropdown-item" href="Guilds.html">Guilds</a></li>
+              </ul>
+            </li>
+          </ul>
+
+          <!-- Search -->
+          <form class="w-auto" id="navbar-search-form">
+            <input type="search" id="navbar-search-input" class="form-control" placeholder="Search glossary or pages..." aria-label="Search">
+          </form>
+        </div>
+      </div>
+    </nav>
+
+    <div class="main-container">
+      <div class="header-box">
+        <h1>My Garden Tale Glossary</h1>
+        <p class="mb-0">Welcome! Use the search bar at the top to jump straight to any game term or guide page, or browse alphabetically below.</p>
+        <div class="alpha-bar" id="alpha-bar"></div>
+      </div>
+
+      <!-- Glossary cards will automatically build inside here -->
+      <div id="glossary-container"></div>
+    </div>
+
+    <script>
+      // 1. ADD YOUR GLOSSARY TERMS HERE (They auto-sort alphabetically!)
+      const GLOSSARY_TERMS = [
+        {
+          term: "Cultivation",
+          definition: "Planting seeds in your garden plots and watering them until they bloom so you can harvest flowers for orders and vases.",
+          keywords: "planting seeds harvest water garden plots",
+          linkText: "Go to Flowers & Vases Checklist →",
+          linkUrl: "Flowers & Vases.html"
+        },
+        {
+          term: "Daily Quests",
+          definition: "Repeatable tasks that refresh every day and reward coins, fertilizer, and player experience (XP) to help you level up faster.",
+          keywords: "xp experience tasks missions rewards leveling",
+          linkText: "View Leveling and Quests Guide →",
+          linkUrl: "leveling and quest.html"
+        },
+        {
+          term: "Fairies",
+          definition: "Magical companions that boost garden production, speed up growth timers, or give bonus rewards during special events.",
+          keywords: "companions buffs abilities magic boosts",
+          linkText: "View Fairies and Events Guide →",
+          linkUrl: "Fairies and events.html"
+        },
+        {
+          term: "Flowers (526 Collection)",
+          definition: "All 526 unique flowers you can discover, grow, and arrange in My Garden Tale—including White Lily, Carnation, and rare hybrids.",
+          keywords: "white lily carnation rose tulip hydrangea peony lotus checklist",
+          linkText: "Open Interactive 526 Flower Checklist →",
+          linkUrl: "Flowers & Vases.html"
+        },
+        {
+          term: "Guilds",
+          definition: "Player groups where you can trade items, help water friends' gardens, and unlock exclusive guild shop perks.",
+          keywords: "clan club team members perks shop trading",
+          linkText: "View Guilds Guide →",
+          linkUrl: "Guilds.html"
+        },
+        {
+          term: "Seasonal Events",
+          definition: "Limited-time festivals featuring event-exclusive seeds, themed vases, and rare fairies.",
+          keywords: "festival limited time holiday rewards",
+          linkText: "View Fairies and Events Guide →",
+          linkUrl: "Fairies and events.html"
+        },
+        {
+          term: "Vases",
+          definition: "Decorative containers used to arrange harvested flowers into bouquets to earn gold, charm points, and customer rewards.",
+          keywords: "bouquets arrangements containers display",
+          linkText: "Open Flowers & Vases Checklist →",
+          linkUrl: "Flowers & Vases.html"
+        }
+      ];
+
+      // 2. OTHER SITE PAGES (So searching a page name also shows in the dropdown)
+      const SITE_PAGES = [
+        { title: "Flowers & Vases Checklist", url: "Flowers & Vases.html", description: "Interactive 526 flower checklist and progress tracker." },
+        { title: "Leveling and Quests", url: "leveling and quest.html", description: "Tips for leveling up faster and completing quests." },
+        { title: "Fairies and Events", url: "Fairies and events.html", description: "Fairy companions and limited-time seasonal events." },
+        { title: "Guilds", url: "Guilds.html", description: "How guilds work, guild perks, and cooperative activities." }
+      ];
+
+      // --- Build the Alphabetical Glossary Automatically ---
+      const glossaryContainer = document.getElementById("glossary-container");
+      const alphaBar = document.getElementById("alpha-bar");
+
+      // Sort terms alphabetically A -> Z
+      GLOSSARY_TERMS.sort((a, b) => a.term.localeCompare(b.term));
+
+      let currentLetter = "";
+      const lettersUsed = [];
+
+      GLOSSARY_TERMS.forEach((item, index) => {
+        const cardId = `term-${index}`;
+        item.id = cardId; // Save ID so search can jump directly to it
+
+        const firstLetter = item.term.charAt(0).toUpperCase();
+        if (firstLetter !== currentLetter) {
+          currentLetter = firstLetter;
+          lettersUsed.push(currentLetter);
+
+          const heading = document.createElement("h2");
+          heading.className = "glossary-letter-heading";
+          heading.id = `letter-${currentLetter}`;
+          heading.textContent = currentLetter;
+          glossaryContainer.appendChild(heading);
+        }
+
+        const card = document.createElement("div");
+        card.className = "glossary-card";
+        card.id = cardId;
+        card.innerHTML = `
+          <h3>${item.term}</h3>
+          <p>${item.definition}</p>
+          ${item.linkUrl ? `<a class="glossary-link" href="${item.linkUrl}">${item.linkText || "Learn more →"}</a>` : ""}
+        `;
+        glossaryContainer.appendChild(card);
+      });
+
+      // Build clickable A-Z jump buttons at the top
+      lettersUsed.forEach((letter) => {
+        const btn = document.createElement("a");
+        btn.href = `#letter-${letter}`;
+        btn.className = "alpha-btn";
+        btn.textContent = letter;
+        alphaBar.appendChild(btn);
+      });
+
+      // --- Highlight & Scroll Helper ---
+      function jumpAndHighlight(cardId) {
+        const targetCard = document.getElementById(cardId);
+        if (!targetCard) return;
+
+        targetCard.scrollIntoView({ behavior: "smooth", block: "center" });
+
+        // Remove class first in case it's already highlighted, then re-trigger flash
+        targetCard.classList.remove("highlight-flash");
+        void targetCard.offsetWidth;
+        targetCard.classList.add("highlight-flash");
+
+        setTimeout(() => {
+          targetCard.classList.remove("highlight-flash");
+        }, 2200);
+      }
+
+      // --- Search Bar Logic ---
+      const navForm = document.getElementById("navbar-search-form");
+      const navInput = document.getElementById("navbar-search-input");
+      navForm.style.position = "relative";
+
+      const dropdown = document.createElement("div");
+      dropdown.style.cssText = `
+        position: absolute;
+        top: 100%;
+        right: 0;
+        width: 320px;
+        max-width: 90vw;
+        max-height: 360px;
+        overflow-y: auto;
+        background: #ffffff;
+        border: 1px solid #c5d4f7;
+        border-radius: 6px;
+        box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+        z-index: 1070;
+        margin-top: 6px;
+        display: none;
+      `;
+      navForm.appendChild(dropdown);
+
+      function renderResults(query) {
+        const cleanQuery = query.trim().toLowerCase();
+        dropdown.innerHTML = "";
+
+        if (!cleanQuery) {
+          dropdown.style.display = "none";
+          return;
+        }
+
+        // Match glossary terms on this page
+        const termMatches = GLOSSARY_TERMS.filter((item) => {
+          const text = `${item.term} ${item.definition} ${item.keywords || ""}`.toLowerCase();
+          return text.includes(cleanQuery);
+        });
+
+        // Match other site pages
+        const pageMatches = SITE_PAGES.filter((page) => {
+          const text = `${page.title} ${page.description}`.toLowerCase();
+          return text.includes(cleanQuery);
+        });
+
+        if (termMatches.length === 0 && pageMatches.length === 0) {
+          dropdown.innerHTML = `<div style="padding: 10px 12px; color: #666; font-size: 0.9rem;">No matching terms or pages found</div>`;
+        } else {
+          // Show matching Glossary Terms first (scrolls & highlights on click!)
+          termMatches.forEach((item) => {
+            const btn = document.createElement("button");
+            btn.type = "button";
+            btn.className = "search-result-item";
+            btn.style.cssText = "display: block; width: 100%; text-align: left; background: #fff; border: none; border-bottom: 1px solid #eee; padding: 10px 12px; cursor: pointer;";
+            btn.innerHTML = `
+              <div style="font-weight: 700; color: #4a2a3f;">📖 ${item.term}</div>
+              <div style="font-size: 0.82rem; color: #555; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;">${item.definition}</div>
+            `;
+            btn.addEventListener("click", () => {
+              dropdown.style.display = "none";
+              jumpAndHighlight(item.id);
+            });
+            dropdown.appendChild(btn);
+          });
+
+          // Show matching Site Pages below
+          pageMatches.forEach((page) => {
+            const link = document.createElement("a");
+            link.href = page.url;
+            link.className = "search-result-item";
+            link.style.cssText = "display: block; padding: 10px 12px; text-decoration: none; border-bottom: 1px solid #eee; background: #f8faff;";
+            link.innerHTML = `
+              <div style="font-weight: 700; color: #2b4c7e;">📄 Page: ${page.title}</div>
+              <div style="font-size: 0.82rem; color: #555;">${page.description}</div>
+            `;
+            dropdown.appendChild(link);
+          });
+        }
+
+        dropdown.style.display = "block";
+      }
+
+      navInput.addEventListener("input", () => renderResults(navInput.value));
+
+      // Pressing Enter triggers the top result immediately
+      navForm.addEventListener("submit", (event) => {
+        event.preventDefault();
+        renderResults(navInput.value);
+        const firstResult = dropdown.querySelector(".search-result-item");
+        if (firstResult) {
+          firstResult.click();
+        }
+      });
+
+      document.addEventListener("click", (event) => {
+        if (!navForm.contains(event.target)) {
+          dropdown.style.display = "none";
+        }
+      });
+
+      // --- Dropdown & Mobile Menu Toggle ---
+      const dropdownToggle = document.getElementById("navbarDropdown");
+      const dropdownMenu = dropdownToggle.nextElementSibling;
+
+      dropdownToggle.addEventListener("click", (e) => {
+        e.preventDefault();
+        e.stopPropagation();
+        dropdownMenu.classList.toggle("show");
+      });
+
+      document.addEventListener("click", (e) => {
+        if (!dropdownToggle.contains(e.target) && !dropdownMenu.contains(e.target)) {
+          dropdownMenu.classList.remove("show");
+        }
+      });
+
+      const toggler = document.querySelector(".navbar-toggler");
+      const navCollapse = document.getElementById("navbarSupportedContent");
+
+      toggler.addEventListener("click", () => {
+        navCollapse.classList.toggle("show");
+      });
+    </script>
+  </body>
+</html>

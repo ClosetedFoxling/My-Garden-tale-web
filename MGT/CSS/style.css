@@ -1,0 +1,41 @@
+table {
+	font-family: "Marker Felt", "Comic Sans MS", fantasy;
+	color: #d9dde0;
+	margin-left: auto;
+	margin-right: auto;
+	text-align: left;
+	border-collapse: collapse;
+	border-spacing: 0px;
+}
+
+tr {
+	border: 1px solid #090000;
+	text-align: center;
+	background-color:#3e4d5b; 
+}
+
+th {
+	text-align: center;
+	color: #ffffff;
+	background-color: #3484d4;
+}
+.nav-item.dropdown {
+  position: relative;
+}
+.dropdown-menu {
+  display: none;
+  position: absolute;
+  top: 100%;
+  left: 0;
+  background: #ffffff;
+  border: 1px solid #c5d4f7;
+  border-radius: 6px;
+  padding: 6px 0;
+  min-width: 190px;
+  list-style: none;
+  z-index: 1060;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.12);
+}
+.dropdown-menu.show {
+  display: block;
+}

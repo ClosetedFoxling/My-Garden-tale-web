@@ -1,0 +1,1004 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Flower and vases</title>
+
+  <!-- CSS -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.2/css/bootstrap.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/animate.css/4.1.1/animate.min.css">
+  <link rel="stylesheet" href="CSS/style.css">
+
+  <!-- JavaScript -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/jquery/3.7.1/jquery.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/popper.js/2.11.8/umd/popper.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.2/js/bootstrap.bundle.min.js"></script>
+
+  <style>
+   .flower-search {
+  padding: 6px 12px;
+  border: 1px solid #76977d;
+  border-radius: 6px;
+  font-size: 0.9rem;
+  min-width: 220px;
+  flex: 1 1 220px;
+  max-width: 340px;
+}
+.flower-search:focus {
+  outline: none;
+  border-color: #34b986;
+  box-shadow: 0 0 0 2px rgba(107, 37, 72, 0.15);
+}
+   .reset-btn {
+  margin-left: auto; /* Pushes the button to the right side of the tracker bar */
+  background: #ffffff;
+  color: #158a4a;
+  border: 1px solid #9ad4c7;
+  border-radius: 6px;
+  padding: 6px 14px;
+  font-size: 0.88rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.15s;
+}
+.reset-btn:hover {
+  background: #e2fde7;
+}
+   .tracker-bar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  align-items: center;
+  background: #ffffff;
+  border: 1px solid #d6dae8;
+  border-radius: 8px;
+  padding: 12px 16px;
+  margin: 14px 0 18px;
+  box-shadow: 0 2px 6px rgba(74, 42, 63, 0.05);
+}
+.tracker-badge {
+  padding: 6px 14px;
+  border-radius: 999px;
+  font-weight: 600;
+  font-size: 0.92rem;
+}
+.tracker-have {
+  background: #e299ec;
+  color: #021503;
+  border: 1px solid #051f0c; 
+}
+.tracker-want {
+  background: #8fe5e1;
+  color: #2a5a3a;
+  border: 1px solid #a8d4b6;
+}
+ body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: #9daaea;
+      color: #2a2a2a;
+      margin: 0;
+      padding: 90px 20px 40px; /* Clears fixed-top navbar */
+    }
+    .flower-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+      gap: 20px;
+      max-width: 1400px;
+      margin: 16px auto 40px;
+    }
+    .flower-card {
+      background: #fff;
+      border: 1px solid #e8d6e0;
+      padding: 14px;
+      border-radius: 8px;
+      box-shadow: 0 2px 6px rgba(74, 42, 63, 0.05);
+      display: flex;
+      flex-direction: column;
+    }
+    .flower-card h3 {
+      margin: 0 0 10px 0;
+      font-size: 1.05rem;
+      color: #4a2a3f;
+    }
+    .flower-card img {
+      display: block;
+      width: 100%;
+      max-width: 200px;
+      height: auto;
+      margin: 0 auto 10px auto;
+      border-radius: 6px;
+    }
+    .flower-info {
+      background: #d2a3e0;
+      border: 1px solid #ded4f0;
+      border-radius: 6px;
+      padding: 8px 10px;
+      margin: 0 0 10px 0;
+      font-size: 0.83rem;
+      color: #3a2a4a;
+      line-height: 1.45;
+    }
+    .flower-info strong {
+      color: #50256b;
+    }
+    .flower-options {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+      justify-content: center;
+      margin-top: auto;
+      padding-top: 8px;
+      font-size: 0.85rem;
+    }
+    .flower-options span {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      cursor: pointer;
+    }
+  </style>
+</head>
+
+<body>
+  <!-- Navbar -->
+  <nav class="navbar navbar-expand-md navbar-light fixed-top" style="background-color:#c5d4f7;">
+    <div class="container-fluid">
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarSupportedContent" aria-controls="navbarSupportedContent" aria-expanded="false" aria-label="Toggle navigation">
+        <i class="fas fa-bars"></i>
+      </button>
+      <div class="collapse navbar-collapse" id="navbarSupportedContent">
+        <ul class="navbar-nav me-auto mb-2 mb-lg-0">
+          <li class="nav-item dropdown">
+            <a class="nav-link dropdown-toggle" href="#" id="navbarDropdown" role="button" data-bs-toggle="dropdown" aria-expanded="false">
+              Dropdown
+            </a>
+            <ul class="dropdown-menu" aria-labelledby="navbarDropdown">
+              <li><a class="dropdown-item" href="leveling and quest.html">Leveling and Quests</a></li>
+              <li><a class="dropdown-item" href="Fairies and events.html">Fairies and Events</a></li>
+              <li><a class="dropdown-item" href="Guilds.html">Guilds</a></li>
+              <li><a class="dropdown-item" href="index.html">Home</a></li>
+            </ul>
+          </li>
+        </ul>
+        <form class="w-auto" id="navbar-search-form">
+            <input type="search" id="navbar-search-input" class="form-control" placeholder="Search site..." aria-label="Search">
+        </form>
+      </div>
+    </div>
+  </nav>
+
+  <div class="container-fluid" style="max-width: 1400px;">
+    <h2>Flowers</h2>
+    <p>Flowers are the main aspect of this game.</p>
+    <h4>Here is a list of the flowers</h4>
+<div class="tracker-bar">
+  <input type="search" id="flower-search" class="flower-search" placeholder="Search flowers by name or info...">
+  <span class="tracker-badge tracker-have" id="have-tracker">Have: 0 / 525</span>
+  <span class="tracker-badge tracker-want" id="want-tracker">Want: 0</span>
+  <button type="button" class="reset-btn" id="reset-all-btn">Reset All</button>
+</div>
+    <div id="checklist" class="flower-grid"></div>
+
+    <h2>Vases</h2>
+    <p>Vases are the main things flowers are used for.</p>
+    <h4>Here is a list of the Vases</h4>
+    <form action="/action_page.php" method="get">
+      <input type="radio" id="vase_want" name="vase_status" value="Want">
+      <label for="vase_want">I want this Vase</label>
+
+      <input type="radio" id="vase_have" name="vase_status" value="Have">
+      <label for="vase_have">I have this Vase</label>
+
+      <input type="radio" id="vase_dont_have" name="vase_status" value="Don't have">
+      <label for="vase_dont_have">I don't have this Vase</label>
+    </form>
+  </div>
+
+  <script>
+    const rawFlowerNames = `
+White Lily
+Carnation
+Lily of the Valley
+Yellow Lily
+Balloon Flower
+Yellow Tulip
+Hoary Stock
+Pink Tulip
+Phalaenopsis
+Pink Lily
+Red Rose
+Daisy
+Pink Rose
+Blue Daze
+Yellow Rose
+Purple Hydrangea
+Camellia
+Pink Hydrangea
+Freesia
+Blue Hydrangea
+Sunflower
+Bird of Paradise
+Calendula
+Narcissus
+Gerbera
+Red Calla Lily
+Campanula
+Yellow Calla Lily
+Dandelion
+Purple Calla Lily
+Purple Hyacinth
+Persian Silk Tree
+Pink Hyacinth
+Jasmine
+Soft Yellow Hyacinth
+Yellow Garden Chrys
+Cape Jasmine
+Pink Garden Chrys
+Pink Peach Blossom
+Orange Garden Chrys
+Fresh Green Eustoma
+Purple Lilac
+Pale Pink Eustoma
+Yellow Lilac
+Champagne Eustoma
+Magenta Bougainvillea
+Forget-Me-Not
+Pale Yellow Bougainvillea
+Pure White Murraya
+Pink-and-White Bougainvillea
+Rosy Multiflora
+Sacred Heart Lily
+Blush Multiflora
+Purple Agapanthus
+Snow White Multiflora
+Pure White Tuberose
+Pale Purple Chicory
+Light Purple Tuberose
+Chocolate Cosmos
+Soft Yellow Tuberose
+Cloud-White Mussaenda
+Palace-Pink Mussaenda
+Crimson Mussaenda
+Cloud Peak Bleeding Heart Vine
+Vermilion Flame Tree
+Ice Blue Petunia
+Pale Pink Petunia
+Bright Yellow Petunia
+Light Pink Ping Pong Chrys
+Light Orange Ping Pong chrys
+Pale White Ping Pong chrys
+Red Anthurium
+White Anthurium
+Mystic Violet Clematis
+Oriental Lily
+Bromeliad
+Winter Jasmine
+Starlit Blossom
+Pearl Magnolia
+Pink Evening Primrose
+Azure Evening Primrose
+Rosy Wintersweet
+Champagne Rose
+Bright Red Dahlia
+Golden Bell Forsythia
+Soft Pink Cymbidium
+Pale Madder Hollyhock
+Red Spider Lily
+Soft Indigo Wisteria
+Black Eyed Anemone
+Azure Coral
+Star of Bethlehem
+Golden Scales in Flight
+Celestial Vessel
+Moonlit Ripples
+Celestial Palace
+Lotus Moon
+Osmanthus on Jade Boughs
+Spirit Pine in Starlight
+Scarlet Hollyhock
+Golden Hollyhock
+Indigo Delphinium
+Crimson Abutilon
+Light Purple Allium
+Blue-leaf Sago Palm
+Brunfelsia pauciflora
+Vermilion Flame Orchid
+Yellow Evening Primrose
+Golden German Iris
+Creamy Yellow Hellebore
+Reddish-brown Hellebore
+Persimmon-red Kalanchoe
+Half-veil Kalanchoe
+Purple Mondo Grass
+Pink Mondo Grass
+Yellow Lewisia
+Crystal White Lewisia
+White Gesang Flower
+Peach Cream Dahlia
+Obsidian Dahlia
+Yellow Dancing Orchid
+Pink Astilbe
+White and Pink Cymbidium
+Light Yellow Meconopsis
+Deep Blue Meconopsis
+Pink Anthurium
+White Spider Lily
+Golden Orange Anemone
+Pale Pink Oleander
+Crimson Purple Oleander
+Wavy-leaf Golden Osmanthus
+Cinnabar Osmanthus
+White Osmanthus
+Pale Purple Astilbe
+Light Blue Astilbe
+Rosy Violet Coral
+Tangerine Glow Coral
+Fiery Scarlet Anemone
+Tangerine Begonia
+Yellow Begonia
+Velvety Purple Anemone
+Rose Pink Anemone
+Greenleaf Sago Palm
+White Jacqueline
+Peach Blossom Jacquelyn
+Dusky Pink Wisteria
+Clear Blue Wisteria
+Azure Sky Jacquelyn
+Dark Purple Poppy
+Soft Red Poppy
+Orange Poppy
+Pale Clematis
+Sweet Orange Verbena
+Soft-Hued Verbena
+Gentle Blue Larkspur
+Peach Blossom Larkspur
+Sunset Abutilon
+Amethyst Abutilon
+Blush German Iris
+Purple German Iris
+Dusky Purple Magnolia
+Soaring Yellow Magnolia
+Blush Hellebore
+Lotus Pink Kalanchoe
+Blue Butterfly Rose
+Pink Butterfly Rose
+Frosted Liriope
+Blush Lewisia
+Pale Violet Cosmos
+Smoky Pink Cosmos
+Autumn Maple Dancing Orchid
+Cherry Red Dancing Orchid
+Silver White Spirea
+Light Pink Spirea
+Spring Green Cymbidium
+Dusky Purple Meconopsis
+Orange-Heart Gladiolus
+White Anemone
+Fragrant Scarlet Wintersweet
+Jade Wintersweet
+Amethyst Peony
+Azure Oleander
+Blue Dolphin
+Pink Dolphin
+White Dolphin
+Apricot Spring Robe
+Jade Radiance Peony
+Azure Peony
+Blush Begonia
+Celestial Maiden
+Pearl Casket Pink Hibiscus
+Pearl Casket Orange Hibiscus
+Pearl Casket Purple Hibiscus
+Scarlet Amaryllis
+Pink Plume Amaryllis
+Tangerine Glow Amaryllis
+Rouge Peony
+Suzhou Misty Rain
+Cloud Brocade Peony
+Peach Cloud Rosa Banksiae
+Spring Dawn Rosa Banksiae
+Apricot Azalea
+Blooming Pink Peony
+Magenta Azalea
+Soft Pink African Violet
+Pale Purple African Violet
+White Rosa Banksiae
+Rosy Azalea
+Rose Red African Violet
+Twilight Mist Rose
+Sunny Hill Rose
+Oriole Rose
+White Alizarin Gladiolus
+Taro Purple Gladiolus
+Golden Lycoris
+White Baby's Breath
+Pink Baby's Breath
+Blue Baby's Breath
+Purple Cornflower
+Pink Cornflower
+Blue Cornflower
+Azure Plumes
+Silken Tresses Willow
+Aster Blue Water Hyacinth
+Cloud Teddy
+Whorled Holly
+Pink Hibiscus
+Bamboo in Gold
+Starlit Spirit Blossom
+Elegant Moon
+Nightfall Crape Myrtle
+Peach Blossom Canna
+Pink Sunshine Rose
+Yellow Sunshine Rose
+Orange Sunshine Rose
+Duskhill Columbine
+Clear Blue Columbine
+Crimson Columbine
+Purple Lace Flower
+Pink Lace Flower
+White lace flower
+Osmanthus Moon
+Fiery Crown Blossom
+Misty Peak Purple Milkvetch
+Red Peruvian Lily
+Pink Peruvian Lily
+Green Peruvian Lily
+Purple Hosta
+White Hosta
+Blue Hosta
+Yellow Primrose
+Scarlet Primrose
+Peach Pink Primrose
+Bridge of Reunion
+Magpie Folding Fan
+Pink Cherry Blossoms
+Magpie Round Fan
+Where Dragons Awaken
+Jade Rabbit Radiance
+Crane to the Milky Way
+Purple Spirit Blessings
+Orange Pink Daylily
+Light Purple Daylily
+Apricot White Daylily
+Chrys Moon
+Agate Pomegranate Blossom
+Ice Blue Nigella
+Purple Flower Cage
+Yellow Flower Cage
+Pink Flower Cage
+Pink Dianthus
+Red Dianthus
+Purple Dianthus
+Pink White Oxalis
+Yellow White Oxalis
+Orange Oxalis
+Starlit Encounter
+Playful Spirit
+Merry Pumpkin
+Crimson Wandflower
+Bright moon
+Aster Saffron
+Twin Radiance Honeysuckle
+Reedy Moon
+Jade Violet Snowgrass
+Jade Radiance Gardenia
+Floral Feast
+Fragrant Blossom Pastry
+Floral Nectar
+Pink Gaura
+Flowers of Memory
+A Lane in Bloom
+Pink Crystal Peony
+Purple Butterfly Flower
+Tender Yellow Purslane
+White Purslane
+Pale Pink Purslane
+Rosy Clematis
+Joyful Winter
+Iridescent Trees
+Tranquil Dream
+Egg Smash
+Christmas Poinsettia
+Peach Blossom Ranunculus
+Custard Ranunculus
+Orange Sunset Ranunculus
+Misty Sweet Pea
+Blue Sweet Pea
+Lavender Sweet Pea
+Star Blue Speedwell
+Pale Pink Speedwell
+Frost White Speedwell
+Peachy Siam Tulip
+White Siam Tulip
+Cherry Siam Tulip
+Red Leucospermum
+Yellow Leucospermum
+Pink Leucospermum
+Yellow Trumpet Vine
+Vermilion Trumpet Vine
+Purple Trumpet Vine
+Plum Moon
+Pink Sasanqua Camellia
+Pear Yellow Kerria
+Dream Butterfly Emblem
+Butterfly Shadow Plum Tome
+Kite Flower Collection
+Bright Yellow Cordyceps
+Smoky Purple Cordyceps
+Soft Pink Cordyceps
+Blue Ixia
+White Ixia
+Pink Ixia
+Joyful Festive Dance
+Pink Lotus
+Radiant King Protea
+Azure King Protea
+Scarlet King Protea
+Flame Glory Lily
+Pink Glory Lily
+Crimson Glory Lily
+Pale Ivory Cyrtanthus
+Orange Cyrtanthus
+Bright Yellow Cyrtanthus
+Violet Sky Court
+Celestial Spirit Fox
+Jade Snow Lotus
+Starry Epiphyllum
+Rainbow Celestial Ganoderma
+Pink China Rose
+Flower Garden at Night
+Floral Sweet Porridge
+Nightfall Fragrance
+Soothing Lavender
+Willow Moon
+Dusky Purple Bauhinia
+Palace Lantern Lily
+Rose Teddy
+Spring Fireworks
+Wealth on Horseback
+Fortune on Horseback
+Persimmon and Orange on Horseback
+Orange-Yellow Clivia
+Pink-White Clivia
+Tender Yellow Clivia
+Fortune and Prosperity
+Blessed Celestial Peach
+Persimmon Blessings
+Lucky Bamboo
+Dream Purple Tulip
+Yellow Daphne
+White Daphne
+Purple Daphne
+Green Lachenalia
+Yellow Lachenalia
+Pink Lachenalia
+Pink Celestial Cyclamen
+Purple Celestial Cyclamen
+Blue Celestial Cyclamen
+Fish by Lantern Light
+Sweet Puff
+Sweetheart Fawn
+Apricot Moon
+Starry Lotus
+Zephyra elegans
+Crimson Snapdragon
+Azure Snapdragon
+Blush Snapdragon
+Blue Bunny Bladderwort
+White Bunny Bladderwort
+Purple Bunny Bladderwort
+Ivory Dendrobium
+Rosy Dendrobium
+Lavender Dendrobium
+Purple Peony Chrysanthemum
+Blue Peony Chrysanthemum
+Orange Peony Chrysanthemum
+Yellow Gloxinia
+Purple Gloxinia
+Pink Gloxinia
+Green Flowering Tobacco
+Pink Flowering Tobacco
+Purple Flowering Tobacco
+Heart of Dreams
+Heart of Honeyseek
+Heart of Jewelry
+Pink Bleeding Heart
+Purple Bleeding Heart
+White Bird Stand
+Pink Bird Stand
+Blue Bird Stand
+Pink Daylily
+Purple Daylily
+Yellow Daylily
+White Fritillaria
+Purple Fritillaria
+Blue Fritillaria
+Blooming Promise
+Snowball Viburnum
+Green Mountain Peony
+Pink Magnolia
+Blue Kite
+White Pear Blossom
+Peach Moon
+Silver Blazing Star
+Purple Lantern Flower
+Nine-Colored Deer
+Red Flame Flower
+Blue Flame Flower
+Yellow Desert Rose
+Pink Desert Rose
+Yellow Peony
+Magenta Peony
+White Peony
+White Weeping Jasmine
+Pink Weeping Jasmine
+Blue Weeping Jasmine
+White Sagittaria
+Pink Sagittaria
+Purple Sagittaria
+Peach Fernleaf Peony
+Red Fernleaf Peony
+Yellow Fernleaf Peony
+Dreamlike Blossoms
+Falling Blossom Fragrance
+Green Celestial Realm
+Blue Globe Thistle
+Sophora Moon
+Pink Bladder Campion
+Orange Peacock Flower
+Night Lily of the Valley
+Daylight Moth Orchid
+Twilight Gladiolus
+Purple Cape Primrose
+Pink Cape Primrose
+Blue Cape Primrose
+Red Coleus
+White Coleus
+Blue Coleus
+Pink Flower Boat
+Yellow Flower Boat
+Blue Flower Boat
+Pink Large Hibiscus
+Red Large Hibiscus
+White Large Hibiscus
+Yellow Cypress Vine
+White Cypress Vine
+Red Cypress Vine
+Pink Snapdragon
+Purple Snapdragon
+Golden Snapdragon
+Green Shell Flower
+Yellow Shell Flower
+White Shell Flower
+Pink Muhly Grass
+White Muhly Grass
+Blue Muhly Grass
+Animal Picnic
+Bunny Swing
+Rainbow Cloud
+Yellow Sunflower
+Purple Iris
+White Iris
+Yellow Iris
+Orange Star Phlox
+Pink Star Phlox
+Purple Star Phlox
+White Clover
+Purple Clover
+Yellow Clover
+Blooming Waters
+Icy Cream Mountain
+Fragrance Sachet
+Blue Dayflower
+Dragon Boat Race
+Pink Sweet Flag
+Pomegranate Moon
+Pink Deutzia Flower
+Golden Hypericum
+Peerless Ink
+Inkstone Ink Stick
+Pink Impatiens
+Colorful Cosmos
+Whale of the Skies
+Pearl Ginkgo
+Glazed Begonia
+Crystal Spikemoss
+Major Heat
+Prairie Smoke
+Blue Flax
+Butterfly Girl
+Radiant Sunrise
+Luminous Moon
+Shining Stars
+Purple Magic Dogwood
+Pink Magic Dogwood
+Green Magic Dogwood
+Under the Stars
+Floral Tribute
+Firefly Glow
+Blue Bluebell
+Blue Mountain Laurel
+Pink Mountain Laurel
+Red Mountain Laurel
+Pink Venus Slipper
+Orange Venus Slipper
+Yellow Venus Slipper
+Orange California Poppy
+Yellow California Poppy
+Pink California Poppy
+Pink Bluebell
+Blush Flower Fragrance
+Peony Tea
+Gardenia Flower
+White Dancing Lady Ginger
+Pink Dancing Lady Ginger
+Red Dancing Ginger
+Redwood Lily
+Yellowwood Lily
+Pinkwood Lily
+Koi Lantern
+Misty Snow Lotus
+Purple Garden Balsam
+Paired Wings in Flight
+Twinned Branches Entwined
+Pink-Blue Brocade Blossom
+Starflower Cosmos
+Starglow Observatory
+Pale Yellow Oleaster Blossom
+End of Heat: Gathering Fragrance in the Flower Garden
+Warm Orange Nasturtium
+Pale Tide Blue Butterfly
+Jadelight Lotus Splendor
+White Musical Note Flower
+Pink Musical Note Flower
+Cloud Blue Musical Note Flower
+Orange Tuberous Begonia
+Blue Tuberous Begonia
+Lavender Tuberous Begonia
+Jade-Crystal Jacaranda
+Illusory Purple Jacaranda
+Frost-Pink Jacaranda
+Rouge-Blush Gerbera
+Scarlet-Glow Gerbera
+Honey-Gold Gerbera
+Twilight-Haze Spiderwort
+Peach-Gauze Spiderwort
+Rainbow-Cloud Spiderwort
+Autumn Equinox: Maple Splendor Jade Chime
+Fragrance-Dwelling Banana Shrub
+Crown Imperial Fritillary
+White Wine Cup Flower
+Purple Wine Cup Flower
+Pink Wine Cup
+Crimson Butterfly Flower
+Purple Butterfly Flower
+Yellow Butterfly Flower
+Red Milkweed
+Pink Milkweed
+Purple Milkweed
+Azure Dogtooth Violet
+Dusk Purple Dogtooth Violet
+Pale Apricot Dogtooth Violet
+Cherry Pink Godetia
+Rose Red Godetia
+Orange-Red Godetia
+White Plush Bunny Tail Grass
+Purple Plush Bunny Tail Grass
+Pink Plush Bunny Tail Grass
+Fragrant Plumes, Radiant Brocade
+Golden Osmanthus Lantern
+Bamboo Rhyme Lanterns
+Graceful Orchid Knot
+Soft White Mock Orange
+Pale Blue Mock Orange
+Peach and Plum Radiance
+Apricot Grove Studies Begun
+Purple-Brown Ink Orchid
+Frost's Descent: Persimmon Glow
+Aquatic Crinum Lily
+Large-Flowered Grass-of-Parnassus
+Phoenix Love
+Ageless Blossom
+Red Salvia
+Flower Feast Drum Rhythm
+Pure White Moonflower
+Jade Vase Spring
+Six-Petaled Flower
+Autumn Narcissus
+Pink Salomone
+Tangerine Sorbet Bloom
+Green Salomone
+Yellow Crown-of-Thorns
+Peach Pink Crown-of-Thorns
+Mist White Crown-of-Thorns
+Minor Snow: Patterned Window Blooms
+Silver-Leaf Sandalwood Shrub
+Mist-Blue Clerodendrum Blossom
+Red Hibiscus
+Lemon-Yellow Hibiscus
+Peach-Pink Hibiscus
+Pale Cherry Saxifrage
+Jade-White Saxifrage
+Aqua-Blue Saxifrage
+Purple Alpine Moneywort
+Blue Alpine Moneywort
+Yellow Alpine Moneywort
+Scarlet Night Rose Song
+Honey Velvet Paw
+Snowy Owl Nocturne
+Honey Orange Bird-Tail Flower
+Lake Blue Bird-Tail Flower
+Frost-Bloom Jade Camellia
+Cold-Fragrance Jade Bloom
+Winter-Hardy Narcissus
+Warm Apricot Cicada Flower
+Pale Gold Cicada Flower
+Rosy Purple Cicada Flower
+Emerald-Shadow Desmodium
+Crimson Desmodium
+Clear Blue Desmodium
+Flower Steps Listening to Melodies
+Harp Perched with Feathers
+Pipa String Rhymes
+Blue Star-Eyed Forget-Me-Not
+Yellow Star-Eyed Forget-Me-Not
+Winter Solstice: Auspicious Snow Feast
+Pink Flower Jade Bloom
+Parrot-Beak Birdsfoot Trefoil
+Firefly Flower Realm
+Brook Stars' Bell Whispers
+Pale Pink Glowing Firefly Grass
+Snow-White Orchid Plume
+Salmon-Pink Orchid Plume
+Radiant Gold Orchid Plume
+Honey-Orange Marigold
+Scarlet Flame Marigold
+Emerald Silk Marigold
+Violet Taro Forget-Me-Not
+Pink Dream Forget-Me-Not
+Golden Gauze Forget-Me-Not
+Peach Branches in Bloom
+National Beauty, Sole Fragrance
+Lotus Unfurls Its Face
+Frost-Bright Brocade Quest
+Sunflower Warmth, Welcoming Joy
+Tibetan Star Knows White
+Orchid Grace Like a Gentleman
+Phoenix-Dyed Longing
+Sun Wheel
+Pink Crown
+Angel Beauty
+Flower Hedge Frolic
+Lake-Blue Glowing Firefly Grass
+`;
+
+    // Add details ONLY for the specific flowers you want below:
+    const flowerDetails = {
+      "White Lily": {
+        rarity: "Common",
+        growthTime: "10 mins",
+        notes: "Starter flower available in the shop."
+      }
+    };
+
+    const parsedNames = rawFlowerNames
+      .trim()
+      .split("\n")
+      .map(name => name.trim())
+      .filter(name => name.length > 0 && name !== "—" && name.toUpperCase() !== "TBD");
+
+    const flowerNames = [...new Set(parsedNames)];
+
+    const STORAGE_KEY = "my_garden_tale_checklist";
+    const savedSelections = JSON.parse(localStorage.getItem(STORAGE_KEY) || "{}");
+
+    const checklist = document.getElementById("checklist");
+    let html = "";
+
+    flowerNames.forEach((flowerName, index) => {
+      const num = index + 1;
+      const imageFile = flowerName
+        .toLowerCase()
+        .replace(/[^a-z0-9]+/g, "_")
+        .replace(/^_|_$/g, "") + ".jpg";
+
+      const currentStatus = savedSelections[flowerName] || "";
+
+      // Build the extra info box if this flower exists in flowerDetails
+      const info = flowerDetails[flowerName];
+      let infoHtml = "";
+      if (info) {
+        const lines = [];
+        if (info.rarity) lines.push(`<div><strong>Rarity:</strong> ${info.rarity}</div>`);
+        if (info.growthTime) lines.push(`<div><strong>Growth Time:</strong> ${info.growthTime}</div>`);
+        if (info.notes) lines.push(`<div><strong>Notes:</strong> ${info.notes}</div>`);
+        infoHtml = `<div class="flower-info">${lines.join("")}</div>`;
+      }
+
+      html += `
+        <div class="flower-card">
+          <h3>${num}. ${flowerName}</h3>
+          <img src="images/${imageFile}" alt="${flowerName}" loading="lazy">
+          ${infoHtml}
+          <div class="flower-options">
+            <span>
+              <input type="radio" id="want_${num}" name="flower_${num}" value="Want" data-flower="${flowerName}" ${currentStatus === "Want" ? "checked" : ""}>
+              <label for="want_${num}">I want this flower</label>
+            </span>
+            <span>
+              <input type="radio" id="have_${num}" name="flower_${num}" value="Have" data-flower="${flowerName}" ${currentStatus === "Have" ? "checked" : ""}>
+              <label for="have_${num}">I have this flower</label>
+            </span>
+            <span>
+              <input type="radio" id="dont_have_${num}" name="flower_${num}" value="Don't have" data-flower="${flowerName}" ${currentStatus === "Don't have" ? "checked" : ""}>
+              <label for="dont_have_${num}">I don't have this flower</label>
+            </span>
+          </div>
+        </div>
+      `;
+    });
+
+    checklist.innerHTML = html;
+
+    checklist.addEventListener("change", (event) => {
+  if (event.target.type === "radio") {
+    const flowerName = event.target.getAttribute("data-flower");
+    savedSelections[flowerName] = event.target.value;
+    localStorage.setItem(STORAGE_KEY, JSON.stringify(savedSelections));
+    updateTrackers(); // Updates the Have and Want counters immediately
+  }
+});
+    function updateTrackers() {
+  let haveCount = 0;
+  let wantCount = 0;
+
+  flowerNames.forEach((flowerName) => {
+    const status = savedSelections[flowerName];
+    if (status === "Have") haveCount++;
+    if (status === "Want") wantCount++;
+  });
+
+  document.getElementById("have-tracker").textContent = `Have: ${haveCount} / ${flowerNames.length}`;
+  document.getElementById("want-tracker").textContent = `Want: ${wantCount}`;
+}
+
+// Run once on page load to show saved counts
+updateTrackers();
+document.getElementById("reset-all-btn").addEventListener("click", () => {
+  const confirmed = confirm("Are you sure you want to reset every flower selection? This cannot be undone.");
+  if (!confirmed) return;
+
+  // 1. Clear saved data from memory and localStorage
+  for (const key in savedSelections) {
+    delete savedSelections[key];
+  }
+  localStorage.removeItem(STORAGE_KEY);
+
+  // 2. Uncheck all radio buttons on the page
+  checklist.querySelectorAll('input[type="radio"]:checked').forEach((radio) => {
+    radio.checked = false;
+  });
+
+  // 3. Reset the Have and Want counters to 0
+  updateTrackers();
+});
+const searchInput = document.getElementById("flower-search");
+
+searchInput.addEventListener("input", () => {
+  const query = searchInput.value.trim().toLowerCase();
+
+  checklist.querySelectorAll(".flower-card").forEach((card) => {
+    const title = card.querySelector("h3").textContent.toLowerCase();
+    const infoBox = card.querySelector(".flower-info");
+    const infoText = infoBox ? infoBox.textContent.toLowerCase() : "";
+
+    const matches = title.includes(query) || infoText.includes(query);
+    card.style.display = matches ? "" : "none";
+  });
+});
+    </script>
+    <script src="site-search.js"></script>
+    </body>
+</html>
