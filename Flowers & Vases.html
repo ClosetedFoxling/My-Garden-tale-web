@@ -884,10 +884,11 @@ Lake-Blue Glowing Firefly Grass
     };
 
     const parsedNames = rawFlowerNames
-      .trim()
-      .split("\n")
-      .map(name => name.trim())
-      .filter(name => name.length > 0 && name !== "—" && name.toUpperCase() !== "TBD");
+  .trim()
+  .split("\n")
+  .map((name) => name.trim())
+  .filter((name) => name.length > 0 && name !== "—" && name.toUpperCase() !== "TBD")
+  .sort((a, b) => a.localeCompare(b)); // Sorts A–Z automatically (ignores uppercase/lowercase quirks)
 
     const flowerNames = [...new Set(parsedNames)];
 
