@@ -1,0 +1,406 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Materials</title>
+
+  <!-- CSS -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.2/css/bootstrap.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/animate.css/4.1.1/animate.min.css">
+  <link rel="stylesheet" href="CSS/style.css">
+
+  <!-- JavaScript -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/jquery/3.7.1/jquery.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/popper.js/2.11.8/umd/popper.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.2/js/bootstrap.bundle.min.js"></script>
+
+  <style>
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: #9daaea;
+      color: #2a2a2a;
+      margin: 0;
+      padding: 90px 20px 40px; /* Clears fixed-top navbar */
+    }
+    .tracker-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      align-items: center;
+      background: #ffffff;
+      border: 1px solid #d6dae8;
+      border-radius: 8px;
+      padding: 12px 16px;
+      margin: 14px 0 18px;
+      box-shadow: 0 2px 6px rgba(74, 42, 63, 0.05);
+    }
+    .tracker-badge {
+      padding: 6px 14px;
+      border-radius: 999px;
+      font-weight: 600;
+      font-size: 0.92rem;
+    }
+    .tracker-have {
+      background: #e299ec;
+      color: #021503;
+      border: 1px solid #051f0c;
+    }
+    .flower-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+      gap: 20px;
+      max-width: 1400px;
+      margin: 16px auto 40px;
+    }
+    .flower-card {
+      background: #fff;
+      border: 1px solid #e8d6e0;
+      padding: 14px;
+      border-radius: 8px;
+      box-shadow: 0 2px 6px rgba(74, 42, 63, 0.05);
+      display: flex;
+      flex-direction: column;
+    }
+    .flower-card h3 {
+      margin: 0 0 10px 0;
+      font-size: 1.05rem;
+      color: #4a2a3f;
+    }
+    .flower-card img {
+      display: block;
+      width: 100%;
+      max-width: 200px;
+      height: auto;
+      margin: 0 auto 10px auto;
+      border-radius: 6px;
+    }
+    .flower-info {
+      background: #d2a3e0;
+      border: 1px solid #ded4f0;
+      border-radius: 6px;
+      padding: 8px 10px;
+      margin: 0 0 10px 0;
+      font-size: 0.83rem;
+      color: #3a2a4a;
+      line-height: 1.45;
+    }
+    .flower-info strong {
+      color: #50256b;
+    }
+    .mat-qty-row {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      margin: 8px 0;
+      font-size: 0.9rem;
+      font-weight: 600;
+      color: #4a2a3f;
+    }
+    .mat-qty-input {
+      width: 72px;
+      padding: 4px 6px;
+      border: 1px solid #b589c4;
+      border-radius: 6px;
+      text-align: center;
+      font-size: 0.9rem;
+    }
+    .flower-options {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+      justify-content: center;
+      margin-top: auto;
+      padding-top: 8px;
+      font-size: 0.85rem;
+    }
+    .flower-options span {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      cursor: pointer;
+    }
+    /* Cultivate Popup */
+    #cultivate-popup {
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.55);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      z-index: 10000;
+    }
+    .popup-card {
+      background: #ffffff;
+      border: 3px solid #6b2548;
+      border-radius: 12px;
+      padding: 20px 24px;
+      text-align: center;
+      max-width: 320px;
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.3);
+    }
+    .popup-card img {
+      max-width: 180px;
+      border-radius: 8px;
+      margin: 12px auto;
+      display: block;
+    }
+    .popup-close-btn {
+      background: #6b2548;
+      color: #fff;
+      border: none;
+      border-radius: 6px;
+      padding: 8px 16px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    /* Floating Back-to-Top Button */
+    #Return {
+      position: fixed !important;
+      bottom: 24px !important;
+      right: 24px !important;
+      z-index: 9999 !important;
+      background-color: #6b2548;
+      color: #ffffff;
+      border: none;
+      border-radius: 50px;
+      padding: 12px 18px;
+      font-size: 0.95rem;
+      font-weight: 700;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.25);
+      cursor: pointer;
+    }
+    #Return:hover {
+      background-color: #4a2a3f;
+    }
+  </style>
+</head>
+
+<body>
+  <!-- Navbar -->
+  <nav class="navbar navbar-expand-md navbar-light fixed-top" style="background-color:#c5d4f7;">
+    <div class="container-fluid">
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarSupportedContent" aria-controls="navbarSupportedContent" aria-expanded="false" aria-label="Toggle navigation">
+        <i class="fas fa-bars"></i>
+      </button>
+      <div class="collapse navbar-collapse" id="navbarSupportedContent">
+        <ul class="navbar-nav me-auto mb-2 mb-lg-0">
+          <li class="nav-item dropdown">
+            <a class="nav-link dropdown-toggle" href="#" id="navbarDropdown" role="button" data-bs-toggle="dropdown" aria-expanded="false">
+              Pages
+            </a>
+            <ul class="dropdown-menu" aria-labelledby="navbarDropdown">
+              <li><a class="dropdown-item" href="Flowers & Vases.html">Flowers & Vases</a></li>
+              <li><a class="dropdown-item" href="leveling and quest.html">Leveling and Quests</a></li>
+              <li><a class="dropdown-item" href="Fairies and events.html">Fairies and Events</a></li>
+              <li><a class="dropdown-item" href="Guilds.html">Guilds</a></li>
+              <li><a class="dropdown-item" href="index.html">Home</a></li>
+            </ul>
+          </li>
+        </ul>
+        <form class="w-auto" id="navbar-search-form">
+          <input type="search" id="navbar-search-input" class="form-control" placeholder="Search site..." aria-label="Search">
+        </form>
+      </div>
+    </div>
+  </nav>
+
+  <div class="container-fluid" style="max-width: 1400px;">
+    <h2>Materials</h2>
+    <p>Materials are the main resources in this game.</p>
+    <h4>Here is a list of all the Materials</h4>
+
+    <!-- Live Summary Box: Flowers You Can Cultivate -->
+    <div class="tracker-bar" id="ready-to-cultivate-box" style="flex-direction: column; align-items: flex-start;">
+      <strong style="color: #4a2a3f;">Flowers You Can Cultivate Right Now:</strong>
+      <div id="ready-flowers-list" style="display: flex; flex-wrap: wrap; gap: 10px; margin-top: 4px;"></div>
+    </div>
+
+    <!-- Material Cards Grid -->
+    <div id="mats-checklist" class="flower-grid"></div>
+  </div>
+
+  <!-- Cultivate Popup -->
+  <div id="cultivate-popup">
+    <div class="popup-card">
+      <h4 id="popup-title" style="color:#4a2a3f; margin:0;">You can cultivate a flower!</h4>
+      <img id="popup-img" src="" alt="Flower">
+      <p id="popup-text" style="font-size:0.9rem; margin-bottom:12px;"></p>
+      <button type="button" class="popup-close-btn" onclick="document.getElementById('cultivate-popup').style.display='none';">Awesome!</button>
+    </div>
+  </div>
+
+  <!-- Shared Recipes File (Make sure recipes.js is in the same folder) -->
+  <script src="recipes.js"></script>
+
+  <script>
+    // 1. Add your list of materials here (one per line)
+    const rawMatNames = `
+Example Mat
+Wood
+Stone
+    `;
+
+    // 2. Add details ONLY for the specific mats you want below:
+    const matDetails = {
+      "Example Mat": {
+        rarity: "Common",
+        source: "Shop",
+        notes: "Starter mat description."
+      }
+    };
+
+    const parsedMatNames = rawMatNames
+      .trim()
+      .split("\n")
+      .map((name) => name.trim())
+      .filter((name) => name.length > 0 && name !== "—" && name.toUpperCase() !== "TBD")
+      .sort((a, b) => a.localeCompare(b));
+
+    const matNames = [...new Set(parsedMatNames)];
+
+    // Separate storage keys so mats and flowers never overwrite each other
+    const MAT_STORAGE_KEY = "my_garden_tale_mats_checklist";
+    const MAT_QTY_KEY = "my_garden_tale_mats_qty";
+
+    const savedMatSelections = JSON.parse(localStorage.getItem(MAT_STORAGE_KEY) || "{}");
+    const savedMatQty = JSON.parse(localStorage.getItem(MAT_QTY_KEY) || "{}");
+
+    const matChecklist = document.getElementById("mats-checklist");
+    let matHtml = "";
+
+    matNames.forEach((matName, index) => {
+      const num = index + 1;
+      const imageFile = matName
+        .toLowerCase()
+        .replace(/[^a-z0-9]+/g, "_")
+        .replace(/^_|_$/g, "") + ".jpg";
+
+      const currentStatus = savedMatSelections[matName] || "";
+      const currentQty = savedMatQty[matName] ?? 0;
+
+      const info = matDetails[matName];
+      let infoHtml = "";
+      if (info) {
+        const lines = [];
+        if (info.rarity) lines.push(`<div><strong>Rarity:</strong> ${info.rarity}</div>`);
+        if (info.source) lines.push(`<div><strong>Source:</strong> ${info.source}</div>`);
+        if (info.notes) lines.push(`<div><strong>Notes:</strong> ${info.notes}</div>`);
+        infoHtml = `<div class="flower-info">${lines.join("")}</div>`;
+      }
+
+      matHtml += `
+        <div class="flower-card">
+          <h3>${num}. ${matName}</h3>
+          <img src="images/mats/${imageFile}?v=2" alt="${matName}" onerror="this.onerror=null; this.src='https://placehold.co/400x400/f0e6ec/6b2548?text=Sorry+Image+Not+Updated';">
+          ${infoHtml}
+          <div class="mat-qty-row">
+            <label for="mat_qty_${num}">Owned:</label>
+            <input type="number" id="mat_qty_${num}" class="mat-qty-input" min="0" value="${currentQty}" data-mat="${matName}">
+          </div>
+          <div class="flower-options">
+            <span>
+              <input type="radio" id="mat_want_${num}" name="mat_${num}" value="Want" data-mat="${matName}" ${currentStatus === "Want" ? "checked" : ""}>
+              <label for="mat_want_${num}">I want this mat</label>
+            </span>
+            <span>
+              <input type="radio" id="mat_have_${num}" name="mat_${num}" value="Have" data-mat="${matName}" ${currentStatus === "Have" ? "checked" : ""}>
+              <label for="mat_have_${num}">I have this mat</label>
+            </span>
+            <span>
+              <input type="radio" id="mat_dont_have_${num}" name="mat_${num}" value="Don't have" data-mat="${matName}" ${currentStatus === "Don't have" ? "checked" : ""}>
+              <label for="mat_dont_have_${num}">I don't have this mat</label>
+            </span>
+          </div>
+        </div>
+      `;
+    });
+
+    matChecklist.innerHTML = matHtml;
+
+    // Fallback in case recipes.js hasn't been created yet
+    const recipes = typeof FLOWER_RECIPES !== "undefined" ? FLOWER_RECIPES : [];
+
+    // Update the "Flowers You Can Cultivate Right Now" bar
+    function updateReadyFlowersList() {
+      const container = document.getElementById("ready-flowers-list");
+      if (!container) return;
+
+      const ready = recipes.filter((recipe) =>
+        Object.entries(recipe.requirements).every(
+          ([mat, needed]) => (savedMatQty[mat] || 0) >= needed
+        )
+      );
+
+      if (ready.length === 0) {
+        container.innerHTML = `<span style="color:#666; font-size:0.9rem;">Keep gathering materials to unlock flowers!</span>`;
+        return;
+      }
+
+      container.innerHTML = ready
+        .map(
+          (recipe) => `
+          <span class="tracker-badge tracker-have" style="display:inline-flex; align-items:center; gap:6px;">
+            <img src="${recipe.image}" alt="${recipe.name}" style="width:24px; height:24px; border-radius:4px; object-fit:cover;" onerror="this.style.display='none';">
+            ${recipe.name}
+          </span>
+        `
+        )
+        .join("");
+    }
+
+    // Pop up the flower image when a recipe becomes ready
+    const shownPopups = new Set();
+
+    function checkRecipes(updatedMatName) {
+      for (const recipe of recipes) {
+        if (!(updatedMatName in recipe.requirements)) continue;
+
+        const hasEnough = Object.entries(recipe.requirements).every(
+          ([mat, needed]) => (savedMatQty[mat] || 0) >= needed
+        );
+
+        if (hasEnough && !shownPopups.has(recipe.name)) {
+          shownPopups.add(recipe.name);
+          document.getElementById("popup-title").textContent = `Ready to Cultivate: ${recipe.name}!`;
+          document.getElementById("popup-img").src = recipe.image;
+          document.getElementById("popup-text").textContent = `You have enough materials to cultivate ${recipe.name}.`;
+          document.getElementById("cultivate-popup").style.display = "flex";
+          break;
+        } else if (!hasEnough && shownPopups.has(recipe.name)) {
+          shownPopups.delete(recipe.name);
+        }
+      }
+    }
+
+    // Save radio button selections
+    matChecklist.addEventListener("change", (event) => {
+      if (event.target.type === "radio") {
+        const matName = event.target.dataset.mat;
+        savedMatSelections[matName] = event.target.value;
+        localStorage.setItem(MAT_STORAGE_KEY, JSON.stringify(savedMatSelections));
+      }
+    });
+
+    // Save quantity inputs and update ready flowers + popup
+    matChecklist.addEventListener("input", (event) => {
+      if (event.target.classList.contains("mat-qty-input")) {
+        const matName = event.target.dataset.mat;
+        const qty = Math.max(0, parseInt(event.target.value, 10) || 0);
+        savedMatQty[matName] = qty;
+        localStorage.setItem(MAT_QTY_KEY, JSON.stringify(savedMatQty));
+        updateReadyFlowersList();
+        checkRecipes(matName);
+      }
+    });
+
+    // Run once when the page loads
+    updateReadyFlowersList();
+  </script>
+
+  <script src="site-search.js"></script>
+  <button type="button" id="Return" title="Return" onclick="window.scrollTo({ top: 0, behavior: 'smooth' });">↑ Top</button>
+</body>
+</html>
