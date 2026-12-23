@@ -264,7 +264,7 @@ Stone
     // Separate storage keys so mats and flowers never overwrite each other
     const MAT_STORAGE_KEY = "my_garden_tale_mats_checklist";
     const MAT_QTY_KEY = "my_garden_tale_mats_qty";
-
+    const FLOWER_STORAGE_KEY = "my_garden_tale_checklist";
     const savedMatSelections = JSON.parse(localStorage.getItem(MAT_STORAGE_KEY) || "{}");
     const savedMatQty = JSON.parse(localStorage.getItem(MAT_QTY_KEY) || "{}");
 
@@ -325,31 +325,37 @@ Stone
 
     // Update the "Flowers You Can Cultivate Right Now" bar
     function updateReadyFlowersList() {
-      const container = document.getElementById("ready-flowers-list");
-      if (!container) return;
+  const container = document.getElementById("ready-flowers-list");
+  if (!container) return;
 
-      const ready = recipes.filter((recipe) =>
-        Object.entries(recipe.requirements).every(
-          ([mat, needed]) => (savedMatQty[mat] || 0) >= needed
-        )
-      );
+  // Read your saved flower statuses from the Flowers page
+  const savedFlowerSelections = JSON.parse(localStorage.getItem(FLOWER_STORAGE_KEY) || "{}");
 
-      if (ready.length === 0) {
-        container.innerHTML = `<span style="color:#666; font-size:0.9rem;">Keep gathering materials to unlock flowers!</span>`;
-        return;
-      }
+  const ready = recipes.filter((recipe) => {
+    // Skip this flower if you already marked it as "Have"
+    if (status === "Have" || status === "Don't have") return false;
 
-      container.innerHTML = ready
-        .map(
-          (recipe) => `
-          <span class="tracker-badge tracker-have" style="display:inline-flex; align-items:center; gap:6px;">
-            <img src="${recipe.image}" alt="${recipe.name}" style="width:24px; height:24px; border-radius:4px; object-fit:cover;" onerror="this.style.display='none';">
-            ${recipe.name}
-          </span>
-        `
-        )
-        .join("");
-    }
+    return Object.entries(recipe.requirements).every(
+      ([mat, needed]) => (savedMatQty[mat] || 0) >= needed
+    );
+  });
+
+  if (ready.length === 0) {
+    container.innerHTML = `<span style="color:#666; font-size:0.9rem;">Keep gathering materials to unlock flowers!</span>`;
+    return;
+  }
+
+  container.innerHTML = ready
+    .map(
+      (recipe) => `
+      <span class="tracker-badge tracker-have" style="display:inline-flex; align-items:center; gap:6px;">
+        <img src="${recipe.image}" alt="${recipe.name}" style="width:24px; height:24px; border-radius:4px; object-fit:cover;" onerror="this.style.display='none';">
+        ${recipe.name}
+      </span>
+    `
+    )
+    .join("");
+}
 
     // Pop up the flower image when a recipe becomes ready
     const shownPopups = new Set();
