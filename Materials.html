@@ -238,9 +238,40 @@
   <script>
     // 1. Add your list of materials here (one per line)
     const rawMatNames = `
-Example Mat
-Wood
-Stone
+Bright Bottle
+Glimmer Bottle
+Antibacterial Agent
+Insecticide
+Dim Bottle
+Tobacco Decoction
+Acidic Soil
+Garlic Peel Extract
+Miticide
+Clay Soil
+Wood Ash
+Alkaline Soil
+Fish Meal
+Sandy Soil
+Bone Meal
+Distillers Fertilizer
+Loess
+Liquid Sulfur
+Lime Powder
+Organic Soil
+Rice Vinegar Extract
+Garden Soil
+Organic Fertilizer
+Calcareous Soil
+Humus Soil
+Seaweed Powder
+Neem Extract
+Diatomaceous Earth
+Phosphate Powder
+Licorice Extract
+Shell Flour
+Pine Fertilizer
+Peat Soil
+Rice Husk Soil
     `;
 
     // 2. Add details ONLY for the specific mats you want below:
@@ -299,20 +330,6 @@ Stone
           <div class="mat-qty-row">
             <label for="mat_qty_${num}">Owned:</label>
             <input type="number" id="mat_qty_${num}" class="mat-qty-input" min="0" value="${currentQty}" data-mat="${matName}">
-          </div>
-          <div class="flower-options">
-            <span>
-              <input type="radio" id="mat_want_${num}" name="mat_${num}" value="Want" data-mat="${matName}" ${currentStatus === "Want" ? "checked" : ""}>
-              <label for="mat_want_${num}">I want this mat</label>
-            </span>
-            <span>
-              <input type="radio" id="mat_have_${num}" name="mat_${num}" value="Have" data-mat="${matName}" ${currentStatus === "Have" ? "checked" : ""}>
-              <label for="mat_have_${num}">I have this mat</label>
-            </span>
-            <span>
-              <input type="radio" id="mat_dont_have_${num}" name="mat_${num}" value="Don't have" data-mat="${matName}" ${currentStatus === "Don't have" ? "checked" : ""}>
-              <label for="mat_dont_have_${num}">I don't have this mat</label>
-            </span>
           </div>
         </div>
       `;
